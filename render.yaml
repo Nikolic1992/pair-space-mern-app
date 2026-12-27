@@ -1,0 +1,29 @@
+# Render Blueprint: New > Blueprint > pick this repository.
+services:
+  - type: web
+    name: pairspace-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    # TypeScript is a dev dependency and NODE_ENV=production skips those,
+    # so they have to be asked for explicitly.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    # Live rooms are kept in memory. Do not scale past one instance.
+    numInstances: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "26"
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_URL
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: CLERK_SECRET_KEY
+        sync: false
+      - key: STUN_URL
+        value: stun:stun.l.google.com:19302
+      # TURN_URL, TURN_USERNAME and TURN_CREDENTIAL: add in the dashboard once
+      # you have a TURN server. See README > STUN and TURN.
