@@ -10,8 +10,18 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+dist-e2e
 *.local
+
+# Secrets: only the examples are committed
 .env
+.env.*
+!.env.example
+
+# Test output
+test-results
+playwright-report
+coverage
 
 # Editor directories and files
 .vscode/*
