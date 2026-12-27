@@ -1,34 +1,176 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
 
-.str-chat__channel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(to bottom, #c9e8c9, #b7e7bb);
-  height: 100%;
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Two inks. Every pairing in the product is drawn in the same two colours:
+ * marigold for you and your actions, blue for the other person and for links.
+ */
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.985 0.002 255);
+  --foreground: oklch(0.23 0.025 262);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.82 0.155 82);
+  --primary-foreground: oklch(0.24 0.04 80);
+  --secondary: oklch(0.95 0.006 255);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.955 0.005 255);
+  --muted-foreground: oklch(0.49 0.022 260);
+  --accent: oklch(0.945 0.008 255);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.54 0.2 25);
+  --border: oklch(0.9 0.008 258);
+  --input: oklch(0.83 0.012 258);
+  --ring: oklch(0.55 0.14 250);
+  --peer: oklch(0.5 0.14 250);
+  --peer-soft: oklch(0.94 0.03 250);
+  --mine-soft: oklch(0.955 0.045 88);
+  --live: oklch(0.55 0.13 155);
+  --stage: oklch(0.93 0.008 258);
+  --tile: oklch(0.27 0.022 262);
 }
 
-.str-chat__container {
-  max-width: 1200px;
-  width: 100%;
-  height: 80% !important;
-  margin: 0 auto !important;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  overflow: hidden;
+.dark {
+  --background: oklch(0.185 0.018 262);
+  --foreground: oklch(0.93 0.008 255);
+  --card: oklch(0.222 0.02 262);
+  --popover: oklch(0.245 0.021 262);
+  --primary: oklch(0.82 0.15 82);
+  --secondary: oklch(0.285 0.022 262);
+  --muted: oklch(0.265 0.02 262);
+  --muted-foreground: oklch(0.71 0.018 258);
+  --accent: oklch(0.29 0.023 262);
+  --destructive: oklch(0.63 0.2 24);
+  --border: oklch(0.31 0.022 262);
+  --input: oklch(0.42 0.025 262);
+  --ring: oklch(0.72 0.12 248);
+  --peer: oklch(0.76 0.11 248);
+  --peer-soft: oklch(0.31 0.055 252);
+  --mine-soft: oklch(0.32 0.045 82);
+  --live: oklch(0.76 0.14 158);
+  --stage: oklch(0.155 0.016 262);
+  --tile: oklch(0.25 0.021 262);
 }
 
-.str-chat__list {
-  background-color: #ffffff;
-  padding: 12px;
+@theme inline {
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-peer: var(--peer);
+  --color-peer-soft: var(--peer-soft);
+  --color-mine-soft: var(--mine-soft);
+  --color-live: var(--live);
+  --color-stage: var(--stage);
+  --color-tile: var(--tile);
+
+  --animate-rise: rise 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-nod: nod 5s ease-in-out infinite;
+  --animate-blink: blink 4.6s linear infinite;
+  --animate-flow: flow 900ms linear infinite;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @keyframes nod {
+    50% {
+      transform: translateY(2px) rotate(1.6deg);
+    }
+  }
+  @keyframes blink {
+    0%,
+    95%,
+    100% {
+      transform: scaleY(1);
+    }
+    97.5% {
+      transform: scaleY(0.1);
+    }
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -36;
+    }
+  }
 }
 
-.str-chat__list-notifications {
-  display: none;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
-.str-chat__message-input {
-  border-top: 1px solid #ddd;
+/* The demo room stands up as it scrolls into view. Other browsers show it upright. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scroll-stand {
+      transform-origin: 50% 0;
+      animation: stand linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 90%;
+    }
+  }
+}
+@keyframes stand {
+  from {
+    transform: rotateX(32deg) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
